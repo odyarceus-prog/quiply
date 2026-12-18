@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiply</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1140;--bg2:#2d1b69;--card:#ffffff14;--ink:#fff;--mut:#c9bff0;--pri:#ffd23f;--pk:#ff4f8b;--gr:#2ee6a6;--bl:#4cc9f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Tajawal,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#5b2bd1 0,transparent 40%),radial-gradient(circle at 90% 90%,#ff4f8b55 0,transparent 40%),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:720px;margin:0 auto;padding:18px 16px 40px;min-height:100vh}
+body.tv #app{max-width:1100px;font-size:1.25em}
+h1{font-size:3rem;margin:.2em 0;font-weight:900;color:var(--pri);text-shadow:4px 4px 0 var(--pk);transform:rotate(-2deg)}
+h2{margin:.3em 0 .5em;font-size:1.5rem}
+.sub{color:var(--mut);margin:0 0 1.2em}
+.card{background:var(--card);border:2px solid #ffffff22;border-radius:22px;padding:16px;margin:12px 0;backdrop-filter:blur(6px);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+input[type=text],textarea{width:100%;font:inherit;font-size:1.15rem;padding:14px;border-radius:16px;border:3px solid #ffffff33;background:#0003;color:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--pri)}
+textarea{min-height:92px;resize:vertical}
+button{font:inherit;font-weight:900;font-size:1.1rem;border:0;border-radius:16px;padding:14px 20px;cursor:pointer;background:var(--pri);color:#2a1a00;box-shadow:0 5px 0 #b38f00;transition:transform .1s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b38f00}
+button.sec{background:#ffffff22;color:#fff;box-shadow:0 4px 0 #0004}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#ffffff1f;margin:4px;font-weight:700}
+.chip.off{opacity:.45}.chip.host::after{content:"👑"}.chip button{padding:0 6px;font-size:.9rem;box-shadow:none;background:#ff4f8b;color:#fff;border-radius:50%}
+.sel{cursor:pointer}.sel.on{background:var(--pri);color:#2a1a00}
+.code{font-size:3.4rem;letter-spacing:.2em;font-weight:900;color:var(--pri);direction:ltr;text-align:center}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--pk);font-size:.85rem;font-weight:900;margin-bottom:8px}
+.q{font-size:1.6rem;font-weight:900;line-height:1.5;margin:.3em 0 .8em}
+.q .blank{display:inline-block;min-width:90px;border-bottom:4px dashed var(--pri);margin:0 4px}
+.timer{height:10px;border-radius:9px;background:#0004;overflow:hidden;margin:8px 0}.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--pri),var(--pk));width:100%;transition:width .3s linear}
+.tnum{float:left;font-weight:900;font-size:1.3rem;color:var(--pri)}
+.opt{display:block;width:100%;text-align:right;margin:12px 0;padding:22px 18px;font-size:1.35rem;line-height:1.5;background:#fff;color:#241552;box-shadow:0 6px 0 #9d8fd6;border-radius:20px}
+.opt.mine{opacity:.5;background:#ddd}.opt.picked{background:var(--gr);box-shadow:0 6px 0 #118a64}.opt.win{background:var(--pri);box-shadow:0 6px 0 #b38f00;animation:win .8s ease}
+.opt small{display:block;margin-top:8px;font-size:.95rem;color:#6b4fc9;font-weight:700}
+@keyframes win{0%{transform:scale(.9)}50%{transform:scale(1.06) rotate(-1deg)}100%{transform:none}}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar b{min-width:84px}.bar div{flex:1;height:30px;border-radius:12px;background:#0004;overflow:hidden}.bar div i{display:block;height:100%;background:linear-gradient(90deg,var(--bl),var(--gr));border-radius:12px;transition:width 1s ease}.bar span{min-width:64px;text-align:left;font-weight:900;direction:ltr}
+.crown{font-size:5rem;text-align:center;animation:win 1s infinite alternate}
+.notice{background:#ff4f8b33;border:2px solid var(--pk);border-radius:14px;padding:10px;margin:10px 0}
+.err{color:#ff9db8;min-height:1.4em;font-weight:700}
+.small{font-size:.9rem;color:var(--mut)}
+label.f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+label.f select{font:inherit;padding:8px;border-radius:10px}
+#top{position:sticky;top:0;z-index:20;max-width:720px;margin:0 auto;padding:10px 16px 0;display:flex}
+body.tv #top{max-width:1100px}
+#top:empty{display:none}
+#top .homebtn{padding:8px 18px;font-size:1rem;border-radius:999px;background:#2d1b69ee;border:2px solid #ffffff44;color:#fff;box-shadow:0 3px 0 #0006;backdrop-filter:blur(6px)}
+#top .homebtn:active{transform:translateY(3px);box-shadow:0 0 0 #0006}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="app"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const socket = io();
+let S = null, off = 0, lastK = '', err = '', muted = false, topShown = false;
+const m = location.pathname.match(/^\/r\/(\d+)/);
+let code = m && m[1];
+const tv = /[?&]tv=1/.test(location.search);
+if (tv) document.body.classList.add('tv');
+const TOK = c => 'qp_tok_' + c, NAMEKEY = 'qp_name';
+const TYPES = { o: 'سؤال مفتوح', c: 'أكمل الجملة', f: 'املأ الفراغ', s: 'أكمل السيناريو', r: 'اكتب تعليقًا أو ردًا', p: 'أكمل الشطر الشعري' };
+const HINTS = { o: 'اكتب إجابتك…', c: 'أكمل الجملة…', f: 'اكتب ما يملأ الفراغ…', s: 'كيف تكمل القصة؟', r: 'اكتب تعليقك أو ردك…', p: 'ألّف تكملة الشطر من عندك…' };
+
+function connectFlow() {
+  if (!code) return render(true);
+  if (tv) return socket.emit('watch', { code }, r => { if (r.error) { err = r.error; render(true); } });
+  const t = localStorage.getItem(TOK(code));
+  if (t) socket.emit('resume', { code, token: t }, r => { if (r.error) { localStorage.removeItem(TOK(code)); render(true); } });
+  else render(true);
+}
+socket.on('connect', connectFlow);
+socket.on('kicked', () => { localStorage.removeItem(TOK(code)); S = null; err = 'تمت إزالتك من الغرفة'; render(true); });
+socket.on('state', st => { const prev = S; S = st; off = st.now - Date.now(); if (!prev || prev.phase !== st.phase) beep(st.phase); render(); });
+
+function beep(ph) {
+  if (muted || !S || !S.settings.sound) return;
+  try {
+    const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain();
+    o.connect(g); g.connect(a.destination);
+    o.frequency.value = { voting: 660, reveal: 880, final: 1040, answering: 520, roundEnd: 440 }[ph] || 500;
+    g.gain.setValueAtTime(.15, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .35);
+    o.start(); o.stop(a.currentTime + .35);
+  } catch (e) {}
+  if (ph === 'final') confetti();
+}
+function confetti() { for (let i = 0; i < 40; i++) { const e = document.createElement('div'); e.className = 'confetti'; e.textContent = '🎉🎊✨🥳'[i % 4]; e.style.left = Math.random() * 100 + 'vw'; e.style.animationDelay = Math.random() * 1.5 + 's'; document.body.appendChild(e); setTimeout(() => e.remove(), 5000); } }
+
+const isHost = () => S && S.me && S.host === S.me;
+const meP = () => S.players.find(p => p.id === S.me);
+const sorted = () => [...S.players].sort((a, b) => b.score - a.score);
+const qHtml = (t, text) => esc(text).replace(/_{3,}/g, '<span class="blank"></span>');
+
+// زر Home: يظهر في أعلى كل واجهات اللعبة (غرفة/جولات/نتائج/صفحة الانضمام) ويعيد اللاعب إلى صفحة الدخول الرئيسية
+function updateTop() {
+  const show = !!(S || code);
+  if (show === topShown) return;
+  topShown = show;
+  $('#top').innerHTML = show ? '<button id="home" class="homebtn">🏠 Home</button>' : '';
+  if (show) $('#home').onclick = goHome;
+}
+function goHome() {
+  const inRoom = !!(S && S.me);
+  if (inRoom && !['lobby', 'final'].includes(S.phase) && !confirm('هل تريد مغادرة الغرفة والعودة إلى الصفحة الرئيسية؟')) return;
+  if (tv || !inRoom) { location.href = '/'; return; } // شاشة العرض أو صفحة انضمام لم تكتمل: انتقال كامل للرئيسية
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    if (code) localStorage.removeItem(TOK(code));
+    S = null; code = null; err = ''; lastK = '';
+    history.replaceState(null, '', '/');
+    render(true);
+  };
+  socket.emit('leave', null, finish);
+  setTimeout(finish, 1500); // إن تعذّر الاتصال نخرج محليًا على أي حال
+}
+
+function render(force) {
+  const app = $('#app');
+  updateTop();
+  if (!S) return app.innerHTML = homeHtml(), bindHome();
+  const K = [S.phase, S.round, S.cur && S.cur.idx, S.matchNo].join();
+  const same = K === lastK && !force; lastK = K;
+  if (same && (S.phase === 'answering' || S.phase === 'voting')) return partial();
+  if (same && S.phase === 'lobby' && document.activeElement && ['SELECT', 'INPUT'].includes(document.activeElement.tagName)) return;
+  app.innerHTML = ({ lobby: lobbyHtml, answering: answeringHtml, voting: votingHtml, reveal: revealHtml, roundEnd: boardHtml, final: finalHtml }[S.phase])();
+  ({ lobby: bindLobby, answering: bindAnswering, voting: bindVoting, final: bindFinal }[S.phase] || (() => {}))();
+}
+function partial() {
+  const done = S.players.filter(p => p.done).length, st = $('#status');
+  if (S.phase === 'answering' && st) st.textContent = `أنهى ${done} من ${S.players.length}`;
+  if (S.phase === 'voting' && st) st.textContent = `صوّت ${S.cur.voted} من ${S.cur.elig}`;
+}
+setInterval(() => {
+  if (!S || !S.deadline) return;
+  const left = Math.max(0, S.deadline - (Date.now() + off)), tot = (S.phase === 'answering' ? S.settings.answerTime : S.phase === 'voting' ? S.settings.voteTime : 8) * 1000;
+  const b = $('.timer i'), n = $('.tnum');
+  if (b) b.style.width = Math.min(100, left / tot * 100) + '%';
+  if (n) n.textContent = Math.ceil(left / 1000);
+}, 250);
+const timerHtml = () => S.deadline ? '<span class="tnum">0</span><div class="timer"><i></i></div>' : '';
+
+// ---------- الرئيسية / الانضمام ----------
+function homeHtml() {
+  const savedName = esc(localStorage.getItem(NAMEKEY) || '');
+  if (code) return `<h1>Quiply</h1><p class="sub">انضممت إلى غرفة <b>${code}</b> — اكتب اسمك وانطلق</p>
+   <div class="card"><input id="nm" type="text" maxlength="14" placeholder="اسمك" value="${savedName}"><p class="err" id="er">${esc(err)}</p><button id="go" style="width:100%">انضم للعبة</button></div>`;
+  return `<h1>Quiply</h1><p class="sub">لعبة جماعية عربية: أجب بذكاء، واربح الأصوات. افتح الرابط، اكتب اسمك، والعب.</p>
+   <div class="card"><input id="nm" type="text" maxlength="14" placeholder="اسمك" value="${savedName}"><p class="err" id="er">${esc(err)}</p>
+   <button id="mk" style="width:100%">🎉 إنشاء غرفة جديدة</button></div>
+   <div class="card"><h2>لديك رمز غرفة؟</h2><div class="row"><input id="cd" type="text" inputmode="numeric" maxlength="5" placeholder="رمز من 5 أرقام"><button id="jn" class="sec">انضمام</button></div></div>`;
+}
+function bindHome() {
+  const name = () => { const v = $('#nm').value.trim(); localStorage.setItem(NAMEKEY, v); return v; };
+  const fail = r => { $('#er').textContent = r.error || ''; };
+  const done = r => { if (r.error) return fail(r); err = ''; code = r.code; localStorage.setItem(TOK(r.code), r.token); history.replaceState(null, '', '/r/' + r.code); };
+  if ($('#mk')) $('#mk').onclick = () => socket.emit('create', { name: name() }, done);
+  if ($('#jn')) $('#jn').onclick = () => { const c = $('#cd').value.trim(); socket.emit('join', { code: c, name: name() }, r => { if (!r.error) { done(r); } else fail(r); }); };
+  if ($('#go')) $('#go').onclick = () => socket.emit('join', { code, name: name() }, done);
+}
+
+// ---------- غرفة الانتظار ----------
+function lobbyHtml() {
+  const link = `${location.origin}/r/${S.code}`, s = S.settings, host = isHost();
+  const chips = S.players.map(p => `<span class="chip ${p.connected ? '' : 'off'} ${p.id === S.host ? 'host' : ''}">${esc(p.name)}${host && p.id !== S.me ? `<button data-k="${p.id}">✕</button>` : ''}</span>`).join('');
+  const sel = (id, opts, v) => `<select id="${id}" ${host ? '' : 'disabled'}>${opts.map(([k, t]) => `<option value="${k}" ${k == v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+  return `<h1>Quiply</h1>
+  <div class="card"><div class="small" style="text-align:center">رمز الغرفة</div><div class="code">${S.code}</div>
+   <div class="row"><button id="cp" class="sec">📋 نسخ الرابط</button><button id="tvb" class="sec">📺 شاشة العرض</button></div><p class="small" style="word-break:break-all;text-align:center;direction:ltr">${link}</p></div>
+  ${S.notice ? `<div class="notice">${esc(S.notice)}</div>` : ''}
+  <div class="card"><h2>اللاعبون (${S.players.length}/${s.max})</h2>${chips}</div>
+  <div class="card"><h2>الإعدادات ${host ? '' : '<span class="small">(يتحكم بها المضيف)</span>'}</h2>
+   <label class="f">مدة الإجابة ${sel('answerTime', [30, 45, 60, 75, 90].map(x => [x, x + ' ث']), s.answerTime)}</label>
+   <label class="f">مدة التصويت ${sel('voteTime', [15, 25, 40, 60].map(x => [x, x + ' ث']), s.voteTime)}</label>
+   <label class="f">أقصى عدد للاعبين ${sel('max', [3, 4, 5, 6, 7, 8, 9, 10].map(x => [x, x]), s.max)}</label>
+   <label class="f">الجرأة ${sel('bold', [[1, 'متوسط'], [2, 'عال'], [3, 'جريء جدًا']], s.bold)}</label>
+   <label class="f">المؤثرات الصوتية <input type="checkbox" id="snd" ${s.sound ? 'checked' : ''} ${host ? '' : 'disabled'}></label></div>
+  ${host ? `<button id="st" style="width:100%" ${S.players.length < 3 ? 'disabled' : ''}>${S.players.length < 3 ? 'بانتظار 3 لاعبين على الأقل…' : '🚀 ابدأ المباراة'}</button><p class="err" id="er"></p>` : '<p class="sub" style="text-align:center">بانتظار المضيف ليبدأ المباراة…</p>'}`;
+}
+function bindLobby() {
+  const send = p => socket.emit('settings', p);
+  $('#cp').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(`${location.origin}/r/${S.code}`); $('#cp').textContent = '✓ تم النسخ'; };
+  $('#tvb').onclick = () => window.open(`/r/${S.code}?tv=1`, '_blank');
+  if (!isHost()) return;
+  ['answerTime', 'voteTime', 'max', 'bold'].forEach(k => $('#' + k).onchange = e => send({ [k]: e.target.value }));
+  $('#snd').onchange = e => send({ sound: e.target.checked });
+  document.querySelectorAll('[data-k]').forEach(el => el.onclick = () => socket.emit('kick', { pid: el.dataset.k }));
+  $('#st').onclick = () => socket.emit('start', null, r => { if (r && r.error) $('#er').textContent = r.error; });
+}
+
+// ---------- كتابة الإجابات ----------
+const roundTitle = () => ['', 'الجولة الأولى', 'الجولة الثانية', 'الجولة الأخيرة ×3'][S.round];
+function answeringHtml() {
+  if (tv || !S.me) return `<span class="tag">${roundTitle()}</span><h2>اللاعبون يكتبون إجاباتهم…</h2>${timerHtml()}<div>${S.players.map(p => `<span class="chip ${p.done ? '' : 'off'}">${esc(p.name)} ${p.done ? '✅' : '✍️'}</span>`).join('')}</div>`;
+  const me = meP();
+  if (me.done) return `<span class="tag">${roundTitle()}</span>${timerHtml()}<div class="card"><h2>أرسلت إجاباتك ✅</h2><p class="sub" id="status"></p><button id="edit" class="sec">✏️ تعديل الإجابات</button></div>`;
+  return `<span class="tag">${roundTitle()}</span>${timerHtml()}` + S.myQs.map((q, i) => `<div class="card"><span class="small">${TYPES[q.type]} · ${i + 1}/${S.myQs.length}</span>
+   <div class="q">${qHtml(q.type, q.text)}</div><textarea data-qi="${q.qi}" maxlength="160" placeholder="${HINTS[q.type] || 'اكتب إجابتك…'}">${esc(q.answer)}</textarea></div>`).join('')
+   + `<button id="dn" style="width:100%">انتهيت ✅</button><p class="sub" id="status" style="text-align:center"></p>`;
+}
+function bindAnswering() {
+  document.querySelectorAll('textarea[data-qi]').forEach(t => {
+    t.oninput = () => socket.emit('answer', { qi: +t.dataset.qi, text: t.value });
+    t.onblur = t.oninput;
+  });
+  if ($('#dn')) $('#dn').onclick = () => { document.querySelectorAll('textarea[data-qi]').forEach(t => socket.emit('answer', { qi: +t.dataset.qi, text: t.value })); setTimeout(() => socket.emit('done'), 50); };
+  if ($('#edit')) $('#edit').onclick = () => { meP().done = false; render(true); };
+  partial();
+}
+
+// ---------- المواجهة والتصويت ----------
+function votingHtml() {
+  const c = S.cur;
+  const head = `<span class="tag">${roundTitle()} · مواجهة ${c.idx + 1}/${c.total}</span>${timerHtml()}<div class="card"><span class="small">${TYPES[c.type]}</span><div class="q">${qHtml(c.type, c.text)}</div></div>`;
+  const note = c.canVote ? '<p class="sub">اختر الإجابة الأفضل (لا يمكنك التصويت لإجابتك)</p>' : (S.me && !tv ? '<p class="sub">إجاباتك في هذه المواجهة — شاهد وانتظر أصوات الآخرين 😬</p>' : '<p class="sub">اللاعبون يصوّتون الآن على هواتفهم…</p>');
+  return head + note + c.options.map(o => `<button class="opt ${o.mine ? 'mine' : ''} ${c.myVote === o.i ? 'picked' : ''}" data-i="${o.i}" ${(!c.canVote || o.mine || c.myVote !== null) ? 'disabled' : ''}>${esc(o.text)}${o.mine ? '<small>إجابتك</small>' : ''}</button>`).join('') + `<p class="sub" id="status" style="text-align:center"></p>`;
+}
+function bindVoting() {
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    socket.emit('vote', { i: +b.dataset.i }, r => { if (r && r.error) return; });
+    document.querySelectorAll('.opt').forEach(x => x.disabled = true); b.classList.add('picked');
+  });
+  partial();
+}
+function revealHtml() {
+  const c = S.cur, top = Math.max(...c.options.map(o => o.votes));
+  return `<span class="tag">${roundTitle()} · النتيجة</span>${timerHtml()}<div class="card"><div class="q">${qHtml(c.type, c.text)}</div></div>` +
+    (c.forfeit ? '<p class="sub">الخصم لم يجب — فوز بالانسحاب 🏳️</p>' : '') +
+    c.options.map(o => `<div class="opt ${o.votes === top && top > 0 ? 'win' : ''}" style="cursor:default">${esc(o.text)}<small>✍️ ${esc(o.author)} · ${o.votes} صوت · +${o.pts} نقطة</small></div>`).join('');
+}
+
+// ---------- الترتيب والنهاية ----------
+function barsHtml() {
+  const L = sorted(), mx = Math.max(1, L[0].score);
+  return L.map((p, i) => `<div class="bar"><b>${['🥇', '🥈', '🥉'][i] || (i + 1)} ${esc(p.name)}</b><div><i style="width:${p.score / mx * 100}%"></i></div><span>${p.score}</span></div>`).join('');
+}
+function boardHtml() { return `<span class="tag">الترتيب بعد ${roundTitle()}</span>${timerHtml()}<div class="card">${barsHtml()}</div><p class="sub" style="text-align:center">الجولة التالية بعد لحظات…</p>`; }
+function finalHtml() {
+  const L = sorted();
+  return `<div class="crown">👑</div><h1 style="text-align:center">${esc(L[0].name)}</h1><p class="sub" style="text-align:center">هو الفائز بـ ${L[0].score} نقطة!</p><div class="card">${barsHtml()}</div>
+  ${isHost() ? '<button id="again" style="width:100%">🔁 مباراة جديدة (أسئلة جديدة)</button>' : '<p class="sub" style="text-align:center">بانتظار المضيف لبدء مباراة جديدة…</p>'}`;
+}
+function bindFinal() { if ($('#again')) $('#again').onclick = () => socket.emit('rematch'); }
+</script>
+</body>
+</html>
